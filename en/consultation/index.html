@@ -89,7 +89,10 @@
         .testimonio.destacado { grid-column:1 / -1; border-color:#c8a96a; }
         .testimonio .estrellas { color:#FBBC04; letter-spacing:2px; font-size:.95rem; margin-bottom:.6rem; }
         .testimonio blockquote { margin:0 0 1rem; color:#334155; font-size:.95rem; line-height:1.7; font-style:italic; }
-        .testimonio .quien { margin-top:auto; font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:#0f2040; font-weight:700; }
+        .testimonio .quien { margin-top:auto; display:flex; align-items:center; gap:.7rem; font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:#0f2040; font-weight:700; }
+        .testimonio .quien .avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+        .testimonio .quien .avatar-fallback { display:none; width:48px; height:48px; border-radius:50%; background:#0f2040; color:#fff; align-items:center; justify-content:center; font-weight:700; font-size:.9rem; flex-shrink:0; }
+        .testimonio .quien .quien-texto { display:flex; flex-direction:column; }
         .testimonio .quien span { display:block; font-weight:400; color:#64748b; }
 
         .faq { max-width:780px; margin:1.5rem auto 0; }
@@ -151,7 +154,7 @@
                     <span class="hv-play" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
                 </button>
                 <p class="pie">Camila Ocampo, Colombian Immigration Lawyer</p>
-                <p class="prueba-video"><span class="estrellas">★★★★★</span> 5/5 · 80+ real Google reviews</p>
+                <p class="prueba-video"><span class="estrellas">★★★★★</span> 5/5 · More than 100 reviews on Google and Lawzana</p>
             </div>
         </div>
     </section>
@@ -163,17 +166,27 @@
                 <div class="testimonio destacado">
                     <div class="estrellas">★★★★★</div>
                     <blockquote>"As an immigration attorney practicing in the United States and a Colombian-American dual national, I know firsthand what it means to have a lawyer who truly cares about you and goes the distance for your family. That is exactly what Colombian Passport did for us. My wife is a U.S. citizen, and we wanted her to obtain Colombian residency. I reached out to Colombian Passport for help, and they went above and beyond in representing us throughout the entire process. Everything turned out perfectly, with zero problems. When a small hiccup came up that nearly derailed my wife's residency, they came through immediately and resolved it. Speaking as a Colombian-American attorney who practices in the U.S., I honestly couldn't have asked for better service. Colombian Passport delivered top-notch work from start to finish, and I recommend them without hesitation."</blockquote>
-                    <div class="quien">Diego Arias<span>Spouse residency · Google review</span></div>
+                    <div class="quien">
+                        <div class="avatar-fallback" style="display:flex;">DA</div>
+                        <div class="quien-texto">Diego Arias<span>Spouse residency · Google review</span></div>
+                    </div>
                 </div>
                 <div class="testimonio">
                     <div class="estrellas">★★★★★</div>
                     <blockquote>"There really is nothing negative to say! It was fast, affordable, friendly, easy and I do not regret using this service AT ALL. They got everything in order which is awesome, because navigating visa bureaucracy can be a nightmare. Good work and it was a pleasure!"</blockquote>
-                    <div class="quien">Steve Skulmoski<span>Retirement Visa</span></div>
+                    <div class="quien">
+                        <div class="avatar-fallback" style="display:flex;">SS</div>
+                        <div class="quien-texto">Steve Skulmoski<span>Retirement Visa</span></div>
+                    </div>
                 </div>
                 <div class="testimonio">
                     <div class="estrellas">★★★★★</div>
                     <blockquote>"True professionals - they know the procedure perfectly. Mrs. Camila Ocampo's attention was warm, fast at all times, no matter the hour. Very grateful for her work."</blockquote>
-                    <div class="quien">Juan Pruna<span>Resident Visa</span></div>
+                    <div class="quien">
+                        <img class="avatar" src="../../juan-pruna.png" alt="Juan Pruna" loading="lazy" onerror="this.style.display='none';document.getElementById('ct-jp').style.display='flex';">
+                        <div id="ct-jp" class="avatar-fallback">JP</div>
+                        <div class="quien-texto">Juan Pruna<span>Resident Visa</span></div>
+                    </div>
                 </div>
             </div>
         </div>
