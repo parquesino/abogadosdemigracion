@@ -11,6 +11,8 @@ Sitio estático (HTML + `visa.css` + `img/`). Sin build. Deploy = push a `main` 
 ## Estructura
 
 - `index.html` — home ES. `en/index.html` — home EN (ambos solo con bloque `<!-- PAGE-SPECIFIC -->` + link a `visa.css`).
+- `consulta/index.html` — **landing de venta de la consulta ES** (destino de campañas). `en/consultation/index.html` — equivalente EN. No embeben el calendario: su CTA lleva a la página de reserva.
+- `reservar/index.html` — **página de reserva ES**: la única página ES con el calendario de la consulta embebido. `en/booking/index.html` — equivalente EN. Ambas son `noindex` y viven fuera del sitemap.
 - `visa-*/index.html` — 15 landings ES. `en/*/index.html` — 15 landings EN.
 - `visa.css` — **única fuente de verdad de estilos compartidos** (unificado oct-2026).
 - `extras.js` / `extras-en.js` — **HUÉRFANOS desde oct-2026**: ninguna landing los carga ya (tablas propias por página). Candidatos a eliminar.
@@ -36,6 +38,7 @@ Sitio estático (HTML + `visa.css` + `img/`). Sin build. Deploy = push a `main` 
 7. Testimonios: texto íntegro sin recortar; tag de idioma coherente (`(traducido al español)` / `(translated from Spanish)`); si no hay foto, iniciales con el patrón `onerror` existente.
 8. Commit + push = deploy. Verificar en vivo con hard refresh (hay caché agresiva de `visa.css`).
 9. **No inventar cifras**: fuentes válidas son los `data-*` y tarjetas Protegido originales, `extras.js`, `colombianpassport.com/our-services` y lo que pida el dueño.
+10. **El calendario solo vive en la página de reserva** (`/reservar/` ES, `/en/booking/` EN). Ninguna otra página embebe agenda ni enlaza directo a `calendar.app.google`: las landings de venta (`/consulta/`, `/en/consultation/`) y el resto de CTA internos llevan a esas dos URLs. Así la intención se mide como pageview de la página de reserva (y el clic del CTA como evento, si se configura en GTM). Las campañas entran por `/consulta/` o `/en/consultation/`.
 
 ## Dónde vive cada cosa
 
