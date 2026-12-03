@@ -16,6 +16,18 @@
     <link rel="alternate" hreflang="es" href="https://www.abogadosdemigracion.com/visa-residente/">
     <link rel="alternate" hreflang="en" href="https://www.abogadosdemigracion.com/en/resident-visa/">
     <link rel="stylesheet" href="../../visa.css">
+    <style>
+        .foto-c { position:relative; display:flex; flex-direction:column; align-items:center; margin-top:1.5rem; }
+        .foto-c .hv-facade { position:relative; display:block; width:100%; max-width:360px; padding:0; border:0; background:#0f2040; border-radius:.9rem; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,.3); cursor:pointer; }
+        .foto-c .hv-facade img { width:100%; display:block; aspect-ratio:9/16; object-fit:cover; object-position:center top; }
+        .hv-play { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:1.5rem; pointer-events:none; }
+        .hv-play span { width:76px; height:76px; border-radius:50%; background:rgba(15,32,64,.85); border:3px solid #fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px -6px rgba(0,0,0,.5); }
+        .hv-play svg { width:28px; height:28px; margin-left:4px; fill:#fff; }
+        .foto-c video { width:100%; max-width:360px; display:block; border-radius:.9rem; background:#000; box-shadow:0 25px 50px -12px rgba(0,0,0,.3); aspect-ratio:9/16; }
+        .foto-c .pie { font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:#64748b; text-align:center; margin:.6rem 0 0; }
+        .prueba-video { font-family:Arial,Helvetica,sans-serif; font-size:.9rem; color:#475569; text-align:center; margin:.5rem 0 0; }
+        .prueba-video .estrellas { color:#FBBC04; letter-spacing:2px; }
+    </style>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Who can apply for the time-based Resident visa?","acceptedAnswer":{"@type":"Answer","text":"Anyone with 5 continuous years on a Migrant visa, or 2 years on a Spouse or Colombian-parent visa — always with current visas and permits."}},
@@ -92,6 +104,14 @@
                 <h2 class="section-title">Your life in Colombia is too important for trial and error</h2>
                 <div class="alert-box">
                     <p><strong>If your future, your family or your investments depend on a Colombian visa, a single mistake can cost you months of delays, money or an outright rejection.</strong> You don't need a lawyer to apply for your visa, but we believe it's a smart investment.</p>
+                </div>
+                <div class="foto-c">
+                    <button type="button" class="hv-facade" data-video-src="../../video/consulta-general-en-1080.mp4?v=1" data-video-src-hd="../../video/consulta-general-en-720.mp4?v=1" aria-label="Play Camila's video">
+                        <img src="../../img/consulta-general-en.jpg?v=1" alt="Camila Ocampo explains the visa consultation" loading="lazy">
+                        <span class="hv-play" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                    </button>
+                    <p class="pie">Camila Ocampo, Colombian Immigration Lawyer</p>
+                    <p class="prueba-video"><span class="estrellas">★★★★★</span> 5/5 · More than 100 reviews on Google and Lawzana</p>
                 </div>
                 <div style="background:#fff; border:1px solid #E5E7EB; border-left:5px solid #0f2040; border-radius:.75rem; padding:1.25rem 1.5rem; margin-top:1.5rem; font-family:Arial,Helvetica,sans-serif; display:flex; gap:1rem; align-items:center;">
                     <div><img src="../../steven-russo.png" alt="Steven Russo" loading="lazy" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none';document.getElementById('av-sru').style.display='flex';"><div id="av-sru" style="display:none;width:56px;height:56px;border-radius:50%;background:#0f2040;color:#fff;align-items:center;justify-content:center;font-weight:700;">SR</div></div>
@@ -345,5 +365,30 @@
 
 <a id="waFloat" class="wa-float" href="https://wa.me/573223395612?text=Hi%20Camila%2C%20I%20want%20the%20Resident%20Visa" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="wa-tip">Questions? Message us</span><span class="wa-btn"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
 <script>(function(){var b=document.getElementById("waFloat");if(!b)return;var s=function(){b.classList.add("show")};setTimeout(s,4000);window.addEventListener("scroll",function(){if(window.scrollY>400)s();},{passive:true});})();</script>
+<script>
+/* Video: local file, loads only on click. No YouTube, no third-party cookies. */
+(function () {
+    var b = document.querySelector('.hv-facade');
+    if (!b) return;
+    b.addEventListener('click', function () {
+        var src = this.getAttribute('data-video-src');
+        var hd = this.getAttribute('data-video-src-hd');
+        var poster = this.querySelector('img') ? this.querySelector('img').src : '';
+        var usar = (window.innerWidth < 900 && hd) ? hd : src;
+        var v = document.createElement('video');
+        v.controls = true;
+        v.autoplay = true;
+        v.preload = 'none';
+        v.setAttribute('playsinline', '');
+        v.poster = poster;
+        var s = document.createElement('source');
+        s.src = usar;
+        s.type = 'video/mp4';
+        v.appendChild(s);
+        this.parentNode.replaceChild(v, this);
+        v.play().catch(function () {});
+    });
+})();
+</script>
 </body>
 </html>
