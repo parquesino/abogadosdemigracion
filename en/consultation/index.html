@@ -573,5 +573,26 @@
     render('start');
 })();
 </script>
+<!-- cluetrain-wa-tag -->
+<script>
+(function(){
+  var TAG = "\u2063\u200d\u200c\u2063";
+  function tagLink(a){
+    if(!a || !a.href || a.getAttribute('data-cluetrain-tag')) return;
+    if(!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(a.href)) return;
+    try {
+      var u = new URL(a.href);
+      var cur = u.searchParams.get('text') || '';
+      if (cur.indexOf('\u2063') === -1) u.searchParams.set('text', cur + TAG);
+      a.href = u.toString();
+      a.setAttribute('data-cluetrain-tag', '1');
+    } catch(e) {}
+  }
+  function scan(){ document.querySelectorAll('a[href*="wa.me/"],a[href*="api.whatsapp.com/"]').forEach(tagLink); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+  document.addEventListener('click', function(e){ var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com/"]'); if(a) tagLink(a); }, true);
+  try { new MutationObserver(scan).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['href']}); } catch(e) {}
+})();
+</script>
 </body>
 </html>
