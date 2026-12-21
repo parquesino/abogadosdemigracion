@@ -1705,7 +1705,7 @@
         ]
       },
       nomada: {
-        titulo: 'Ruta: Nómada Digital / Visitante (Visa V)',
+        titulo: 'Ruta: Nómada Digital (Visa V)',
         status: 'Visa temporal · no acumula a Visa R',
         isAmber: true,
         featuredStep: 1,
@@ -1713,8 +1713,8 @@
         steps: [
           {
             badge: 'Paso 1 · Tu visa actual',
-            titulo: 'Visa V (Nómada Digital o visitante)',
-            desc: 'Te permite vivir en Colombia trabajando remotamente para el exterior o en estancias temporales.',
+            titulo: 'Visa V de Nómada Digital',
+            desc: 'Te permite vivir en Colombia trabajando remotamente para el exterior.',
             regla: 'Normalmente no se otorga más de 2 veces (salvo excepciones) y no acumula tiempo para la Visa R.',
             solicitud: CP_TIEMPO_SOLICITUD,
             duracion: CP_DUR_V,
@@ -1895,7 +1895,7 @@
         'Carta de solicitud: qué harás en Colombia y con qué medios te sostendrás.',
         'Antecedentes penales del país donde residiste los últimos 3 años, apostillados y traducidos al español.'
       ],
-      'Visa V (Nómada Digital o visitante)': [
+      'Visa V de Nómada Digital': [
         'Nacionalidad autorizada: tu país debe estar en la lista oficial (EEUU, Canadá, UE, Reino Unido, Latinoamérica y 100+ más). Lo verificamos en la consulta.',
         'Extractos bancarios de 6 meses con ingresos recurrentes superiores a 3 salarios mínimos (≈ <span data-cop="5783238">$1,655 USD</span>/mes).',
         'Carta de empleo (español o inglés) con contrato, cargo, salario, antigüedad — idealmente indicando que el trabajo es remoto desde Colombia.',
