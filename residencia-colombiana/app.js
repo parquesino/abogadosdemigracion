@@ -1822,8 +1822,13 @@
             desc: 'Si tu país está exento (casi toda América, Europa, Japón, Australia y otros pocos más), entras sin visa. Si no, solicitas una visa de turismo. En ambos casos el permiso inicial dura 3 meses.',
             hint: '¿Tu país necesita visa de turismo? <a href="https://www.abogadosdemigracion.com.co/sala-de-prensa/guia-completa-de-la-visa-de-turismo-para-colombia-2026-requisitos-costos-y-proceso" target="_blank" rel="noopener">Verifícalo en esta guía</a>.',
             duracion: '3 meses.',
-            costoNota: 'Sin costo si tu país está exento; si necesitas visa de turismo, se confirman las tasas.',
-            costoSub: 'No acumula tiempo para la Visa R.'
+            costos: {
+              tasas: [
+                { label: 'Si tu país está exento', valor: '$0 USD' },
+                { label: 'Visa de turismo: estudio', valor: '$56 USD' },
+                { label: 'Visa de turismo: emisión', valor: '$82 USD' }
+              ]
+            }
           },
           {
             badge: 'Paso 2 · Prórroga',
@@ -1842,13 +1847,13 @@
 
     const CP_REQUISITOS = {
       'Visa M de Inversionista o Socio': [
-        'Registro BanRep de inversión directa a tu nombre por más de 650 SMMLV, o certificado de tradición y libertad del inmueble (solo a tu nombre) por mínimo 350 SMMLV + registro BanRep de la compra.',
+        'Registro BanRep de inversión directa a tu nombre por más de 650 SMMLV (≈ <span data-cop="1253034900">$358,625 USD</span>), o certificado de tradición y libertad del inmueble (solo a tu nombre) por mínimo 350 SMMLV (≈ <span data-cop="674711100">$193,106 USD</span>) + registro BanRep de la compra.',
         'Extractos bancarios de 3 meses demostrando solvencia para permanecer en el país.',
         'Prueba de mantenimiento de la inversión si ya tuviste esta visa antes.',
         'Cobertura de salud en Colombia: accidentes, enfermedad, hospitalización y repatriación durante tu estadía.'
       ],
       'Visa M de Pensionado': [
-        'Certificación de pensión por ≥ 3 salarios mínimos mensuales, expedida hace menos de 3 meses por la autoridad competente o tu consulado, apostillada y traducida si aplica.',
+        'Certificación de pensión por ≥ 3 salarios mínimos mensuales (≈ <span data-cop="5783238">$1,655 USD</span>/mes), expedida hace menos de 3 meses por la autoridad competente o tu consulado, apostillada y traducida si aplica.',
         'Antecedentes penales del país donde residiste los últimos 3 años, con apostilla y traducción oficial.',
         'Certificado médico de aptitud física y psicológica, emitido por autoridad colombiana o de tu país.',
         'Cobertura de salud en Colombia: seguro que cubra accidentes, enfermedad, hospitalización y repatriación durante tu estadía.'
@@ -1856,7 +1861,7 @@
       'Visa M de Trabajador o Independiente': [
         'Resumen de contrato en el formato oficial de Cancillería, con fechas claras de inicio y fin (recomendamos indefinido, condicionado a la visa).',
         'Carta de motivación del representante legal: tu idoneidad, funciones, calificaciones y por qué no un colombiano para el cargo.',
-        'Extractos de la empresa (6 meses) con promedio mensual ≥ 100 SMMLV ($192.774.600 COP en 2027).',
+        'Extractos de la empresa (6 meses) con promedio mensual ≥ 100 SMMLV (≈ <span data-cop="192774600">$55,173 USD</span>/mes).',
         'Título profesional apostillado (o certificaciones de experiencia) y, si tu profesión es regulada, la licencia del consejo profesional.'
       ],
       'Visa M de Cónyuge': [
@@ -1892,13 +1897,13 @@
       ],
       'Visa V (Nómada Digital o visitante)': [
         'Nacionalidad autorizada: tu país debe estar en la lista oficial (EEUU, Canadá, UE, Reino Unido, Latinoamérica y 100+ más). Lo verificamos en la consulta.',
-        'Extractos bancarios de 6 meses con ingresos recurrentes superiores a 3 salarios mínimos ($5.783.238 COP).',
+        'Extractos bancarios de 6 meses con ingresos recurrentes superiores a 3 salarios mínimos (≈ <span data-cop="5783238">$1,655 USD</span>/mes).',
         'Carta de empleo (español o inglés) con contrato, cargo, salario, antigüedad — idealmente indicando que el trabajo es remoto desde Colombia.',
         'Contrato vigente o, si eres dueño, prueba de propiedad de la empresa (certificado equivalente al de existencia y representación).',
         'Seguro de salud internacional por 1 o 2 años: emergencias, accidentes, hospitalización y repatriación.'
       ],
       'Visa V de Rentista': [
-        'Certificado de ingresos pasivos por ≥ 10 salarios mínimos mensuales (entidad pública, empresa o financiera reconocida, o rentas de propiedades), expedido hace menos de 3 meses, apostillado.',
+        'Certificado de ingresos pasivos por ≥ 10 salarios mínimos mensuales (≈ <span data-cop="19277460">$5,517 USD</span>/mes) (entidad pública, empresa o financiera reconocida, o rentas de propiedades), expedido hace menos de 3 meses, apostillado.',
         'Extractos bancarios de 6 meses mostrando el depósito regular de esos ingresos.',
         'Antecedentes penales del país donde residiste los últimos 3 años, con apostilla y traducción oficial.',
         'Seguro de salud que cubra tu estadía: emergencias, accidentes, hospitalización y repatriación.'
@@ -1906,7 +1911,7 @@
       'Visa V de Estudiante': [
         'Carta de aceptación del programa académico en Colombia.',
         'Datos completos del programa: institución, duración y calendario.',
-        'Soportes económicos para cubrir tu estadía y estudios.',
+        'Extractos bancarios de 3 meses con al menos 10 salarios mínimos mensuales (≈ <span data-cop="19277460">$5,517 USD</span>/mes) para cubrir tu estadía y estudios.',
         'Pasaporte vigente y demás documentos que confirme la autoridad; los revisamos en tu consulta.'
       ],
       'Entrar sin visa o pedir visa de turismo': [
@@ -2067,6 +2072,7 @@
           }).join('');
           faqRoute.hidden = false;
         }
+        if (window.cpFx && window.cpFx.rates) window.cpFx.apply();
       };
       if (fadeTimer) { window.clearTimeout(fadeTimer); fadeTimer = null; }
       if (animate && !reduceMotion) {
@@ -2084,12 +2090,9 @@
 
     function setSelectionUI() {
       const extraButtons = {
-        mercosur: mercosurBtn,
-        rentista: rentistaBtn,
-        estudiante: estudianteBtn,
         sin_visa: sinVisaBtn
       };
-      const isExtra = activeBase !== null && Object.prototype.hasOwnProperty.call(extraButtons, activeBase);
+      const isExtra = activeBase === 'sin_visa';
       photoGrid.classList.toggle('cp-has-selection', activeBase !== null && !isExtra);
       photoCards.forEach(function (card) {
         const selected = card.getAttribute('data-profile') === activeBase;
@@ -2208,12 +2211,18 @@
       const submissionInput = emailForm.querySelector('input[type="hidden"][name="submissionId"]');
       if (submissionInput) submissionInput.value = newId();
 
+      function routePlainText(value) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = String(value == null ? '' : value);
+        return (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
       function routeSummary(data) {
-        const intro = 'Quiero recibir en mi correo esta ruta con todos los detalles: ' + data.titulo + '.';
+        const intro = 'Quiero recibir en mi correo esta ruta con todos los detalles: ' + routePlainText(data.titulo) + '.';
         const steps = data.steps.map(function (s, i) {
-          return (i + 1) + ') ' + s.titulo + ': ' + s.desc;
+          return (i + 1) + ') ' + routePlainText(s.titulo) + ': ' + routePlainText(s.desc);
         }).join(' ');
-        return (intro + ' ' + steps + (data.aviso ? ' ' + data.aviso : '')).slice(0, 1900);
+        return (intro + ' ' + steps + (data.aviso ? ' ' + routePlainText(data.aviso) : '')).slice(0, 1900);
       }
 
       function prepareRouteFields() {
@@ -2230,18 +2239,24 @@
         setField('mensaje', routeSummary(activeRouteData));
         const routeMeta = {
           key: activeRouteKey,
-          titulo: activeRouteData.titulo,
-          aviso: activeRouteData.aviso || null,
+          titulo: routePlainText(activeRouteData.titulo),
+          aviso: activeRouteData.aviso ? routePlainText(activeRouteData.aviso) : null,
           steps: activeRouteData.steps.map(function (s) {
+            const costos = s.costos && s.costos.tasas ? {
+              tasas: s.costos.tasas.map(function (t) {
+                return { label: routePlainText(t.label), valor: routePlainText(t.valor) };
+              }),
+              nota: routePlainText(s.costos.nota || '')
+            } : null;
             return {
-              titulo: s.titulo,
-              desc: s.desc,
-              requisito: s.requisito || null,
-              solicitud: s.solicitud || null,
-              duracion: s.duracion || null,
-              costos: s.costos || null,
-              regla: s.regla || null,
-              requisitos: s.requisitos || []
+              titulo: routePlainText(s.titulo),
+              desc: routePlainText(s.desc),
+              requisito: s.requisito ? routePlainText(s.requisito) : null,
+              solicitud: s.solicitud ? routePlainText(s.solicitud) : null,
+              duracion: s.duracion ? routePlainText(s.duracion) : null,
+              costos: costos,
+              regla: s.regla ? routePlainText(s.regla) : null,
+              requisitos: (s.requisitos || []).map(routePlainText).filter(Boolean)
             };
           })
         };
@@ -2330,6 +2345,46 @@
     })();
 
     setSelectionUI();
+  })();
+
+  // Conversor en tiempo real: umbrales COP → USD (mismos endpoints que la calculadora de sala de prensa)
+  (function () {
+    const endpoints = [
+      'https://api.exchangerate-api.com/v4/latest/USD',
+      'https://open.er-api.com/v6/latest/USD'
+    ];
+    const note = document.getElementById('cp-fx-note');
+    if (!document.querySelector('[data-cop]')) return;
+    function formatUsd(amount) {
+      return '$' + Math.round(amount).toLocaleString('en-US') + ' USD';
+    }
+    const fx = {
+      rates: null,
+      apply: function () {
+        const cop = Number(fx.rates && fx.rates.COP);
+        if (!cop) return;
+        document.querySelectorAll('[data-cop]').forEach(function (el) {
+          const copAmount = Number(el.getAttribute('data-cop'));
+          if (copAmount) el.textContent = formatUsd(copAmount / cop);
+        });
+        if (note) {
+          note.textContent = 'Montos en USD aproximados a la tasa de cambio actual · 1 USD = ' + Math.round(cop).toLocaleString('es-CO') + ' COP.';
+        }
+      }
+    };
+    window.cpFx = fx;
+    function tryLoad(index) {
+      if (index >= endpoints.length) return;
+      fetch(endpoints[index], { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (data) {
+          if (!data || !data.rates || !data.rates.COP) throw new Error('no COP');
+          fx.rates = data.rates;
+          fx.apply();
+        })
+        .catch(function () { tryLoad(index + 1); });
+    }
+    tryLoad(0);
   })();
 
   // Start (el cuestionario fue retirado; se conserva solo si existe #quiz-body)
