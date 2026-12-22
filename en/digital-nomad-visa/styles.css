@@ -888,3 +888,19 @@ a { color: var(--navy); }
 
 #ruta, #formulario, #consulta { scroll-margin-top: 92px; }
 .nomad-facts + .cp-fx-note { text-align: left; margin: -.75rem 0 1.1rem; max-width: 36rem; }
+
+/* Selector de perfil dentro del formulario del hero (VND-EMP / VND-OWN) */
+.hero-profile { border: 0; margin: .1rem 0 0; padding: 0; display: grid; gap: .3rem; }
+.hero-profile legend { padding: 0; color: #e2e8f0; font-size: .72rem; font-weight: 700; letter-spacing: .03em; }
+.hero-profile-options { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.hero-profile label {
+  position: relative; display: flex; align-items: flex-start;
+  padding: .48rem .55rem; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 9px; background: rgba(255,255,255,.04); cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.hero-profile label:has(input:checked) { background: rgba(200,169,106,.18); border-color: var(--gold); }
+.hero-profile label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hero-profile input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.hero-profile strong { display: block; color: #fff; font-size: .78rem; line-height: 1.25; }
+.hero-profile small { display: block; color: #cbd5e1; font-size: .66rem; line-height: 1.3; margin-top: .1rem; font-weight: 400; }

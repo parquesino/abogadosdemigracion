@@ -298,26 +298,53 @@
   }
 
   // ---------------------------------------------------------------
-  // Selector de perfil: empleado remoto / dueño de empresa
+  // Perfil: empleado remoto (VND-EMP) / dueño de empresa (VND-OWN)
+  // Sincroniza toggle de la sección, radios del hero y campo producto.
   // ---------------------------------------------------------------
   (function () {
     var btns = document.querySelectorAll('[data-nomad-profile]');
+    var radios = document.querySelectorAll('input[name="nomadProfile"]');
     var panels = document.querySelectorAll('[data-nomad-panel]');
     if (!btns.length || !panels.length) return;
+    var products = { employee: 'VND-EMP', owner: 'VND-OWN' };
+    var state = { profile: 'employee' };
+
+    function applyProfile(key, fromUser) {
+      if (key !== 'owner') key = 'employee';
+      state.profile = key;
+      btns.forEach(function (b) {
+        var on = b.getAttribute('data-nomad-profile') === key;
+        b.classList.toggle('cp-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      radios.forEach(function (r) {
+        r.checked = r.value === key;
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-nomad-panel') !== key;
+      });
+      document.querySelectorAll('input[type="hidden"][name="producto"]').forEach(function (input) {
+        input.value = products[key];
+      });
+      if (fromUser) {
+        track('nomad_profile_select', { profile: key, product: products[key] });
+      }
+    }
+
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-nomad-profile');
-        btns.forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle('cp-active', on);
-          b.setAttribute('aria-pressed', String(on));
-        });
-        panels.forEach(function (panel) {
-          panel.hidden = panel.getAttribute('data-nomad-panel') !== key;
-        });
-        track('nomad_profile_select', { profile: key });
+        applyProfile(btn.getAttribute('data-nomad-profile'), true);
       });
     });
+    radios.forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (radio.checked) applyProfile(radio.value, true);
+      });
+    });
+
+    applyProfile('employee', false);
+    window.cpNomadProfile = function () { return state.profile; };
+    window.cpNomadProduct = function () { return products[state.profile] || 'VND-EMP'; };
   })();
 
   // ---------------------------------------------------------------
@@ -407,10 +434,13 @@
 
       var storyEl = document.getElementById('hf-story');
       var story = storyEl ? storyEl.value.trim().slice(0, 1800) : '';
+      var profile = window.cpNomadProfile ? window.cpNomadProfile() : 'employee';
+      setHidden('producto', window.cpNomadProduct ? window.cpNomadProduct() : 'VND-EMP');
       var meta = {
         pageVariant: L.pageVariant,
         formVariant: 'hero',
         formId: L.formIds.hero,
+        nomadProfile: profile,
         heroDetalle: story,
         submittedAt: new Date().toISOString()
       };
@@ -627,6 +657,7 @@
       var touch = routeLast || routeFirst || { utm: {}, clickIds: {} };
       ROUTE_UTM_KEYS.forEach(function (k) { setField(k, (touch.utm && touch.utm[k]) || ''); });
       ROUTE_CLICK_KEYS.forEach(function (k) { setField(k, (touch.clickIds && touch.clickIds[k]) || ''); });
+      setField('producto', window.cpNomadProduct ? window.cpNomadProduct() : 'VND-EMP');
       setField('nombre', '');
       setField('mensaje', routeSummary(data));
       var routeMeta = {
@@ -656,6 +687,7 @@
         pageVariant: L.pageVariant,
         formVariant: 'route-email',
         formId: L.formIds.ruta,
+        nomadProfile: window.cpNomadProfile ? window.cpNomadProfile() : 'employee',
         route: routeMeta,
         submittedAt: new Date().toISOString()
       }));
