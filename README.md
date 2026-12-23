@@ -41,6 +41,10 @@ Sitio estático (HTML + `visa.css` + `img/`). Sin build. Deploy = push a `main` 
 10. **El calendario solo vive en la página de reserva** (`/reservar/` ES, `/en/booking/` EN). Ninguna otra página embebe agenda ni enlaza directo a `calendar.app.google`: las landings de venta (`/consulta/`, `/en/consultation/`) y el resto de CTA internos llevan a esas dos URLs. Así la intención se mide como pageview de la página de reserva (y el clic del CTA como evento, si se configura en GTM). Las campañas entran por `/consulta/` o `/en/consultation/`.
 11. **Consent Mode + GTM en todas las páginas (obligatorio):** todo HTML del sitio (también cada landing nueva o prototipo que se publique) lleva en el `<head>`, **antes** del snippet de GTM, `<script src="../consent.js"></script>` en páginas de raíz (o `../../consent.js` en `/en/...`), después el snippet GTM del contenedor **`GTM-NWVCKXZN`** y, justo tras `<body>`, el `<noscript>` de GTM. `consent.js` ya maneja Consent Mode v2 (`denied` por defecto), el banner ES/EN y el botón "Cookies" del footer; no cargar GTM antes de `consent.js` ni añadir otro banner. Verificar en vivo: `consent.js` responde 200 en la ruta relativa, el banner aparece sin decisión previa y "Cookies" lo reabre.
 
+## Diseño
+
+Guía visual, editorial y técnica de las landings: [`DESIGN.md`](DESIGN.md).
+
 ## Dónde vive cada cosa
 
 - Contenido editable directo en cada `index.html` (hero, cifras/resumen, requisitos, FAQs, precio, testimonios).
