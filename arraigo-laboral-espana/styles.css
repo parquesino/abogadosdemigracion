@@ -139,7 +139,8 @@ button { cursor: pointer; }
 .promise { margin-top: 1rem; background: var(--amber-soft); border: 1px solid #efdfc3; border-radius: 12px; padding: .85rem 1rem; color: var(--navy); font-size: .86rem; line-height: 1.55; }
 
 /* Author */
-.author-card { display: grid; grid-template-columns: 86px 1fr; gap: 1.2rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.35rem 1.45rem; max-width: 860px; margin: 0 auto; }
+.author-card { display: grid; grid-template-columns: 200px 1fr; gap: 1.6rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.35rem 1.45rem; max-width: 880px; margin: 0 auto; }
+.author-photo { width: 200px; height: 300px; object-fit: cover; object-position: center top; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
 .author-badge { width: 72px; height: 72px; border-radius: 50%; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.65rem; }
 .author-card h3 { margin: 0 0 .2rem; color: var(--navy); font-family: var(--serif); font-weight: 400; font-size: 1.35rem; }
 .author-card p { margin: 0 0 .35rem; color: var(--slate); font-size: .88rem; line-height: 1.55; }
@@ -238,6 +239,7 @@ details.faq[open] summary::after { content: "-"; }
   .hero { padding: 2.2rem 0 2.5rem; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .author-card { grid-template-columns: 1fr; }
+  .author-photo { width: 170px; height: 255px; }
   .author-badge { width: 58px; height: 58px; font-size: 1.35rem; }
   .step { grid-template-columns: 36px 1fr; padding: .85rem .9rem; }
   .step-num { width: 32px; height: 32px; font-size: 1.05rem; }
