@@ -215,6 +215,7 @@ details.faq[open] summary::after { content: "-"; }
 .sources-list a { color: var(--navy); word-break: break-word; }
 .article-author { display: flex; gap: .8rem; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 1.4rem 0 2rem; color: var(--slate); font-size: .85rem; line-height: 1.5; }
 .article-author .author-badge { width: 46px; height: 46px; font-size: 1.05rem; flex: 0 0 auto; }
+.article-author .author-photo { width: 60px; height: 90px; border-radius: 10px; flex: 0 0 auto; }
 .article-author strong { color: var(--navy); }
 
 /* Footer */
