@@ -2225,8 +2225,42 @@
         return (intro + ' ' + steps + (data.aviso ? ' ' + routePlainText(data.aviso) : '')).slice(0, 1900);
       }
 
+      // Atribución de producto del formulario de ruta: primera visa de la ruta elegida (meta.route.key).
+      // Rutas sin productId propio en SOFI usan ONE-ON-ONE-CONSULTATION como fallback temporal.
+      const ROUTE_PRODUCT = {
+        inversionista: 'M-INVERSIONISTA-INMUEBLE',
+        socio: 'M-SOCIO',
+        pensionado: 'PEN',
+        trabajo: 'M-WORKER',
+        trabajador: 'M-WORKER',
+        profesional: 'M-PROF-INDEP',
+        servicios: 'V-SERVICIOS',
+        pareja_casados: 'CON',
+        conyuge: 'CON',
+        pareja_union_libre: 'ONE-ON-ONE-CONSULTATION',
+        companero: 'ONE-ON-ONE-CONSULTATION',
+        familia: 'M-PADRE-MADRE-COLOMBIANO',
+        padre_madre: 'M-PADRE-MADRE-COLOMBIANO',
+        nomada: 'VND-EMP',
+        rentista: 'T-RENTISTA',
+        mercosur: 'MERCOSUR',
+        estudiante: 'V-STUDENT-COL',
+        religioso: 'V-RELIGIOSO',
+        visitante_ve: 'V-VE',
+        r_acumulacion: 'R-TIME-ACCUMULATION',
+        r_traspaso: 'R-TRASPASO',
+        excolombiano: 'ONE-ON-ONE-CONSULTATION',
+        beneficiario: 'BENEFICIARIO',
+        procesos: 'ONE-ON-ONE-CONSULTATION',
+        sin_visa: 'ONE-ON-ONE-CONSULTATION'
+      };
+      function routeProductFor(routeKey) {
+        return ROUTE_PRODUCT[routeKey] || 'ONE-ON-ONE-CONSULTATION';
+      }
+
       function prepareRouteFields() {
         if (!activeRouteData) return;
+        setField('producto', routeProductFor(activeRouteKey));
         setField('referrer', document.referrer || '');
         if (isLocalTest) setField('redirect', window.location.origin + window.location.pathname + '?form=ruta#mapa');
         setField('submissionId', (submissionInput && submissionInput.value) ? submissionInput.value : newId());

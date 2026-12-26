@@ -137,6 +137,7 @@ Sin fuentes externas. Solo dos familias del sistema:
 
 - **Siempre nativo** (`<form method="post">`) a `https://us-central1-visa-pensionado-dev-16.cloudfunctions.net/leadsCapture`; `app.js` mejora la experiencia y conserva el POST nativo si no hay JS.
 - Campos visibles mínimos: **nombre**, **correo**, **mensaje (“Cuéntanos brevemente tu caso”, máx. 1800)**, checkbox de privacidad obligatorio. Menos fricción: no pedir datos que no se van a usar.
+- **Atribución de producto:** el formulario hero/general (arriba) de una landing que cubre varias visas envía `producto=ONE-ON-ONE-CONSULTATION`; el formulario de ruta (abajo) envía el `productId` de la primera visa de la ruta elegida (`meta.route.key`) y se actualiza en `prepareRouteFields()`. Landings de una sola visa mantienen su `productId`; Nómada Digital distingue `VND-EMP`/`VND-OWN` por perfil. Tabla de rutas en `app.js` (`ROUTE_PRODUCT`); los casos sin producto SOFI usan `ONE-ON-ONE-CONSULTATION` como fallback temporal documentado.
 - Campos ocultos obligatorios: `producto` (ID SOFI exacto), `lang`, `landing`, `formId` (en allowlist de SOFI), `redirect`, `consentPolicy`, `privacyPolicyVersion`, `marketingOptIn`, `submissionId`, `meta` (JSON con ruta/perfil si aplica), `referrer`, `firstTouch`, `lastTouch`, UTMs/click IDs y honeypot `hp`.
 - La landing debe manejar `?lead=ok` / `?error=*` y mostrar estados `role="alert"`/`role="status"` accesibles.
 - Copia: “Cuéntanos tu caso y te escribimos”, tono humano, sin prometer respuesta instantánea ni envío automático de correo si no está implementado.
